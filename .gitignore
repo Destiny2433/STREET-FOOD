@@ -1,0 +1,5 @@
+.env
+.env.*
+*-firebase-adminsdk-*.json
+__pycache__/
+*.py[cod]

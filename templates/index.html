@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Street Food by Chef Damillo</title>
+  <meta name="description" content="Fresh, smoky street food by Chef Damillo. Order your favourite Jollof, proteins and sides today.">
+  <link rel="icon" type="image/png" href="{{ url_for('site_logo') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('site_logo') }}">
+  <meta property="og:title" content="Street Food by Chef Damillo">
+  <meta property="og:description" content="Fresh, smoky street food by Chef Damillo.">
+  <meta property="og:image" content="{{ url_for('site_logo', _external=True) }}">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="welcome-popup" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="popup-card">
+      <button class="popup-close" id="closePopup" aria-label="Close welcome message">&times;</button>
+      <span class="eyebrow">Chef Damillo is serving</span>
+      <h2 id="welcomeTitle">Welcome!</h2>
+      <p>Street Food by Chef Damillo is now open!</p>
+      <a class="button button-primary" href="#order" id="popupOrder">Place an order</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="home">
+    <nav class="navbar container">
+      <a class="brand" href="#home" aria-label="Street Food by Chef Damillo home">
+        <img class="brand-logo" src="{{ url_for('site_logo') }}" alt="Street Food by Chef Damillo logo">
+        <span>STREET <em>FOOD</em><small>BY CHEF DAMILO</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#menu">Menu</a><a href="#catering">Catering</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="eyebrow light">Fresh • Smoky • Unforgettable</span>
+        <h1>Delicious Street Food,<br><i>Made with Love</i></h1>
+        <p>Big flavour, generous portions, and Chef Damillo's special Jollof—made fresh for every craving.</p>
+        <a class="button button-primary" href="https://wa.me/2348170604067?text=Hello%20Chef%20Damillo%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener">Order Now <span>→</span></a>
+      </div>
+    </section>
+
+    {% if ads %}
+    <section class="ads-section">
+      <div class="container ads-grid">
+        {% for ad in ads %}<article class="ad-card{% if ad.imageUrl %} ad-with-image{% endif %}"{% if ad.imageUrl %} style="background-image:linear-gradient(90deg, rgba(11,11,11,.96), rgba(11,11,11,.56)),url('{{ ad.imageUrl }}')"{% endif %}><span class="eyebrow">Chef's special</span><h2>{{ ad.title }}</h2><p>{{ ad.content }}</p><a href="#order" class="text-link">Order now →</a></article>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="menu-section section" id="menu">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">What's cooking</span><h2>Our <i>Menu</i></h2><p>Choose your favourite Jollof, then make it yours with a protein or side.</p></div>
+        <div class="menu-grid">{% for item in menu_items %}<article class="menu-card"><img src="{{ item.imageUrl }}" alt="{{ item.name }}"><div><span class="category">{{ item.category }}</span><h3>{{ item.name }}</h3><p>{{ item.description }}</p><strong>{{ item.price }} <small>{{ item.price_note }}</small></strong><a class="text-link" href="#order">Order this item →</a></div></article>{% endfor %}{% if false %}
+          <article class="menu-card featured"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85" alt="Smoky party jollof rice"><div><span class="category">Jollof</span><h3>Smoky Party Jollof</h3><p>Rich, smoky, party-style Jollof rice.</p><strong>₦500 <small>per scoop</small></strong></div></article>
+          <article class="menu-card"><img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=800&q=85" alt="Asun jollof"><div><span class="category">Jollof</span><h3>Asun Jollof</h3><p>Jollof packed with spicy, smoky asun flavour.</p><strong>₦800 <small>per scoop</small></strong></div></article>
+          <article class="menu-card"><img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=85" alt="Damillo jambalaya jollof"><div><span class="category">Jollof</span><h3>Damillo Jambalaya</h3><p>A bold, savoury Jollof fusion with a kick.</p><strong>₦800 <small>per scoop</small></strong></div></article>
+          <article class="menu-card"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=85" alt="Spaghetti jollof"><div><span class="category">Jollof</span><h3>Spaghetti Jollof</h3><p>Saucy spaghetti tossed in our signature sauce.</p><strong>₦500 <small>per scoop</small></strong></div></article>
+          <article class="menu-card"><img src="https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=800&q=85" alt="Fried plantain"><div><span class="category">Side</span><h3>Sweet Plantain</h3><p>Golden fried plantain—soft, sweet and moreish.</p><strong>₦500 <small>per scoop</small></strong></div></article>
+          <article class="menu-card"><img src="https://images.unsplash.com/photo-1603905179139-db12ab535ca6?auto=format&fit=crop&w=800&q=85" alt="Grilled chicken"><div><span class="category">Protein</span><h3>Chicken</h3><p>Juicy, well-seasoned grilled chicken.</p><strong>₦2,000 <small>half</small> · ₦2,500 <small>full</small></strong></div></article>
+        {% endif %}</div>
+        <div class="protein-bar"><span class="eyebrow">Add a protein</span><div class="protein-list"><span>Turkey <b>₦4,000</b></span><span>Fish <b>₦1,000–₦3,000</b></span><span>Beef <b>₦500</b></span><span>Eggs <b>₦400</b></span><span>Pomo <b>₦500</b></span></div></div>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about"><div class="container about-layout"><div class="about-image"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1000&q=85" alt="Chef cooking food in a kitchen"></div><div><span class="eyebrow">Made with heart</span><h2>Street food with <i>royal flavour.</i></h2><p>Chef Damillo turns comforting favourites into memorable meals. Every scoop is prepared with bold seasoning, quality ingredients and the warm, homemade touch you love.</p><p>From our smoky Jollof to the perfectly seasoned proteins, there is always something delicious waiting for you.</p><a href="#order" class="text-link">Make an order →</a></div></div></section>
+
+    <section class="catering-section section" id="catering"><div class="container catering-layout"><div><span class="eyebrow light">Catering by Chef Damillo</span><h2>Turn your event into a <i>food memory.</i></h2><p>From intimate celebrations to large events, we bring generous portions, bold street-food flavour, and stress-free service to your guests.</p><div class="catering-points"><span>Weddings & birthdays</span><span>Corporate events</span><span>Parties & outdoor gatherings</span></div></div><form class="catering-form" action="{{ url_for('catering') }}" method="post"><h3>Request catering</h3><input name="name" placeholder="Your name" required><input name="phone" type="tel" placeholder="Phone number" required><select name="event_type" required><option value="" disabled selected>Event type</option><option>Wedding</option><option>Birthday party</option><option>Corporate event</option><option>Private party</option><option>Other</option></select><input name="guest_count" type="number" min="1" placeholder="Number of guests" required><textarea name="details" rows="3" placeholder="Tell us your date, location and food ideas"></textarea><button class="button button-primary" type="submit">Request a quote <span>→</span></button></form></div></section>
+
+    <section class="order-section section" id="order"><div class="container order-layout"><div><span class="eyebrow light">Ready when you are</span><h2>Let's make your<br><i>order delicious.</i></h2><p>Tell us what you would like. Your order will open directly in WhatsApp so Chef Damillo can confirm it with you.</p></div><form class="order-form" action="{{ url_for('order') }}" method="post"><label>Name<input type="text" name="name" placeholder="Your full name" required></label><label>Phone Number<input type="tel" name="phone" placeholder="e.g. 0817 060 4067" required></label><label>Order Details<textarea name="order_details" rows="4" placeholder="e.g. 2 scoops smoky party jollof + chicken" required></textarea></label><button class="button button-primary" type="submit">Send Order on WhatsApp <span>→</span></button></form></div></section>
+  </main>
+
+  <footer id="contact"><div class="container footer-grid"><div><a class="brand footer-brand" href="#home"><img class="brand-logo" src="{{ url_for('site_logo') }}" alt="Street Food by Chef Damillo logo"><span>STREET <em>FOOD</em><small>BY CHEF DAMILO</small></span></a><p>Authentic street food, made with love and served with flavour.</p><a class="phone" href="tel:08170604067">☎ 0817 060 4067</a></div><div><h3>Send a message</h3><form class="contact-form" action="{{ url_for('contact') }}" method="post"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email address" required><textarea name="message" rows="3" placeholder="Your message" required></textarea><button type="submit">Send message →</button></form></div><div><h3>Stay connected</h3><a href="https://wa.me/2348170604067" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.tiktok.com/@damillo555" target="_blank" rel="noopener">TikTok · @damillo555</a><a href="mailto:estherim555@gmail.com">estherim555@gmail.com</a><h3>Get the good news</h3><form class="newsletter" action="{{ url_for('subscribe') }}" method="post"><input type="email" name="email" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">→</button></form></div></div><div class="copyright container">© 2026 Street Food by Chef Damillo. Tasty. Authentic. Unforgettable. <span>Made with ❤️ by <a href="https://bit.ly/HiveryTech" target="_blank" rel="noopener">HiveryTech LTD</a></span></div></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

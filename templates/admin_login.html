@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Street Food by Chef Damillo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+  <main class="login-shell">
+    <a class="brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('site_logo') }}" alt="Street Food by Chef Damillo logo"><span>STREET <em>FOOD</em><small>BY CHEF DAMILO</small></span></a>
+    <section class="login-card">
+      <span class="eyebrow">Private area</span>
+      <h1>Admin <i>Login</i></h1>
+      <p>Sign in to view and manage website orders.</p>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}<p class="flash {{ category }}">{{ message }}</p>{% endfor %}
+      {% endwith %}
+      <form method="post" class="admin-form">
+        <label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+        <button class="button button-primary" type="submit">Open Dashboard <span>→</span></button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
